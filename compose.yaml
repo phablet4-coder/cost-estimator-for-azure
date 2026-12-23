@@ -1,0 +1,23 @@
+name: azure-pricing
+
+services:
+  core:
+    build: .
+    # Source is bind-mounted read-only; build output and the crate cache live in named volumes.
+    volumes:
+      - ./:/work:ro
+      - cargo-target:/cache/target
+      - cargo-home:/cache/cargo
+      # Azure Verified Modules restored by the Bicep CLI (task 006).
+      - bicep-cache:/home/dev/.bicep
+    healthcheck:
+      test: ["CMD", "cargo", "--version"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    command: ["cargo", "test", "--workspace", "--locked"]
+
+volumes:
+  cargo-target:
+  cargo-home:
+  bicep-cache:

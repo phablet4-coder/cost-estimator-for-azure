@@ -1,0 +1,32 @@
+{
+  "name": "azure-pricing",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\""
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@tauri-apps/api": "~2.13.0",
+    "@tauri-apps/plugin-opener": "^2.2.0",
+    "lucide-react": "0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "~2.13.0",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "prettier": "3.3.3",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.11"
+  }
+}

@@ -1,0 +1,2312 @@
+[
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.09133,
+"unitPrice": 0.09133,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2023-01-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03T3",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "1 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": true,
+"armSkuName": "SQLDB_GP_Compute_Gen5_1",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.608868,
+"unitPrice": 0.608868,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00DB",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "4 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_4",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.304434,
+"unitPrice": 0.304434,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00F1",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "2 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_2",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 4.870944,
+"unitPrice": 4.870944,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00MW",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "32 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_32",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.27862,
+"unitPrice": 1.27862,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03S8",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "14 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_14",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.115,
+"unitPrice": 0.115,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2018-08-01T00:00:00Z",
+"meterId": "1450c4f7-f8db-4fc1-84be-701b1bb30d70",
+"meterName": "General Purpose Data Stored",
+"productId": "DZH318Z0BQDW",
+"skuId": "DZH318Z0BQDW/0010",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Storage",
+"skuName": "General Purpose",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 GB/Month",
+"type": "Consumption",
+"isPrimaryMeterRegion": true,
+"armSkuName": ""
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.46128,
+"unitPrice": 1.46128,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03T4",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "16 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_16",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 2.19192,
+"unitPrice": 2.19192,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03MS",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "24 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_24",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.73064,
+"unitPrice": 0.73064,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03MH",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "8 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_8",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 2.435472,
+"unitPrice": 2.435472,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00DX",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "16 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_16",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 2.92256,
+"unitPrice": 2.92256,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03MR",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "32 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_32",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.54798,
+"unitPrice": 0.54798,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03M6",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "6 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_6",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.826604,
+"unitPrice": 1.826604,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/027D",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "12 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_12",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.52217,
+"unitPrice": 1.52217,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/027J",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "10 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_10",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.36532,
+"unitPrice": 0.36532,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03MM",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "4 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_4",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 2.739906,
+"unitPrice": 2.739906,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/0272",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "18 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_18",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.64394,
+"unitPrice": 1.64394,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03M1",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "18 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_18",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.23,
+"unitPrice": 0.23,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2024-08-01T00:00:00Z",
+"meterId": "531ab539-a918-5113-a687-652e606d0e93",
+"meterName": "General Purpose Zone Redundancy Data Stored",
+"productId": "DZH318Z0BQDW",
+"skuId": "DZH318Z0BQDW/002Z",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Storage",
+"skuName": "General Purpose Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 GB/Month",
+"type": "Consumption",
+"isPrimaryMeterRegion": true,
+"armSkuName": ""
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 2.19192,
+"unitPrice": 2.19192,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03S1",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "24 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_24",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.54798,
+"unitPrice": 0.54798,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03SM",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "6 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_6",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.8266,
+"unitPrice": 1.8266,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03MC",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "20 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_20",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 7.3064,
+"unitPrice": 7.3064,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03M2",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "80 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_80",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.36532,
+"unitPrice": 0.36532,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03S4",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "4 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_4",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.09596,
+"unitPrice": 1.09596,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03M0",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "12 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_12",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.152217,
+"unitPrice": 0.152217,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2018-08-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00WF",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "1 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": true,
+"armSkuName": "SQLDB_GP_Compute_Gen5_1",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.608868,
+"unitPrice": 0.608868,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00MR",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "4 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_4",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.217736,
+"unitPrice": 1.217736,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/004Z",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "8 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_8",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.64394,
+"unitPrice": 1.64394,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03SC",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "18 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_18",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.0,
+"unitPrice": 0.0,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2023-02-01T00:00:00Z",
+"meterId": "6f5f7977-99ce-5cb0-a43c-6172edc494fb",
+"meterName": "General Purpose Data Stored - Free",
+"productId": "DZH318Z0BQDW",
+"skuId": "DZH318Z0BQDW/0010",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Storage",
+"skuName": "General Purpose",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 GB/Month",
+"type": "Consumption",
+"isPrimaryMeterRegion": true,
+"armSkuName": ""
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.09133,
+"unitPrice": 0.09133,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03LV",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "1 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_1",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 3.653208,
+"unitPrice": 3.653208,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00TR",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "24 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_24",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.826604,
+"unitPrice": 1.826604,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/0277",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "12 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_12",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.27862,
+"unitPrice": 1.27862,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03M3",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "14 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_14",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.09596,
+"unitPrice": 1.09596,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03SB",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "12 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_12",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.9133,
+"unitPrice": 0.9133,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03SW",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "10 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_10",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 2.92256,
+"unitPrice": 2.92256,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03S2",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "32 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_32",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.9133,
+"unitPrice": 0.9133,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03LZ",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "10 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_10",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.152217,
+"unitPrice": 0.152217,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00W9",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "1 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_1",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.152217,
+"unitPrice": 0.152217,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/001F",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"reservationTerm": "1 Year",
+"retailPrice": 867.0,
+"unitPrice": 867.0,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/001H",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Reservation",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5"
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"reservationTerm": "3 Years",
+"retailPrice": 1800.0,
+"unitPrice": 1800.0,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/001J",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Reservation",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5"
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 3.6532,
+"unitPrice": 3.6532,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03M7",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "40 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_40",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.52217,
+"unitPrice": 1.52217,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/0278",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "10 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_10",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 6.08868,
+"unitPrice": 6.08868,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/026J",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "40 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_40",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 3.653208,
+"unitPrice": 3.653208,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00SK",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "24 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_24",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.46128,
+"unitPrice": 1.46128,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03MV",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "16 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_16",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 2.435472,
+"unitPrice": 2.435472,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00PX",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "16 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_16",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 3.6532,
+"unitPrice": 3.6532,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03SG",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "40 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_40",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 2.131038,
+"unitPrice": 2.131038,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/0273",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "14 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_14",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 12.17736,
+"unitPrice": 12.17736,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00W8",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "80 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_80",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.18266,
+"unitPrice": 0.18266,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03S9",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "2 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_2",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 2.739906,
+"unitPrice": 2.739906,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/026Q",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "18 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_18",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 4.870944,
+"unitPrice": 4.870944,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00DS",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "32 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_32",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 3.04434,
+"unitPrice": 3.04434,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/026S",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "20 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_20",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.8266,
+"unitPrice": 1.8266,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03SQ",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "20 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_20",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.09133,
+"unitPrice": 0.09133,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/0B4W",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "vCore ZR Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_ZR",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"reservationTerm": "1 Year",
+"retailPrice": 520.0,
+"unitPrice": 520.0,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/0BP8",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "vCore ZR Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Reservation",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_ZR"
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"reservationTerm": "3 Years",
+"retailPrice": 1080.0,
+"unitPrice": 1080.0,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/0BP9",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "vCore ZR Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Reservation",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_ZR"
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.304434,
+"unitPrice": 0.304434,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00PM",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "2 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_2",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.2,
+"unitPrice": 0.2,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2018-08-01T00:00:00Z",
+"meterId": "d4d554b3-7130-4025-8aef-c5597d7fa023",
+"meterName": "General Purpose IO Rate Operations",
+"productId": "DZH318Z0BQDW",
+"skuId": "DZH318Z0BQDW/0010",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Storage",
+"skuName": "General Purpose",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1M",
+"type": "Consumption",
+"isPrimaryMeterRegion": true,
+"armSkuName": ""
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 2.131038,
+"unitPrice": 2.131038,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/026T",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "14 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_14",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 12.17736,
+"unitPrice": 12.17736,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/00W7",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "80 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_80",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 6.08868,
+"unitPrice": 6.08868,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/026R",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "40 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_40",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.913302,
+"unitPrice": 0.913302,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/026L",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "6 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_6",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.18266,
+"unitPrice": 0.18266,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03MT",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "2 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_2",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 7.3064,
+"unitPrice": 7.3064,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03S5",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "80 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_80",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.913302,
+"unitPrice": 0.913302,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/026N",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "6 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_6",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.2,
+"unitPrice": 0.2,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2020-10-01T00:00:00Z",
+"meterId": "f24c84bd-5575-5be0-9616-31ceac8aa271",
+"meterName": "General Purpose Zone Redundancy IO Rate Operations",
+"productId": "DZH318Z0BQDW",
+"skuId": "DZH318Z0BQDW/002Z",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Storage",
+"skuName": "General Purpose Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1M",
+"type": "Consumption",
+"isPrimaryMeterRegion": true,
+"armSkuName": ""
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 3.04434,
+"unitPrice": 3.04434,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/0274",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "20 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_20",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 0.73064,
+"unitPrice": 0.73064,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "04e8fd22-f28a-5b90-8274-9cfb0cdccd70",
+"meterName": "Zone Redundancy vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/03S6",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "8 vCore Zone Redundancy",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_8",
+"savingsPlan": [
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.073064,
+"retailPrice": 0.073064,
+"term": "3 Years"
+}
+]
+},
+{
+"currencyCode": "USD",
+"tierMinimumUnits": 0.0,
+"retailPrice": 1.217736,
+"unitPrice": 1.217736,
+"armRegionName": "eastus2",
+"location": "US East 2",
+"effectiveStartDate": "2025-06-01T00:00:00Z",
+"meterId": "605074a2-62f8-420b-9800-fa91d15a7dbc",
+"meterName": "vCore",
+"productId": "DZH318Z0BPXL",
+"skuId": "DZH318Z0BPXL/0023",
+"productName": "SQL Database Single/Elastic Pool General Purpose - Compute Gen5",
+"skuName": "8 vCore",
+"serviceName": "SQL Database",
+"serviceId": "DZH3180HX10K",
+"serviceFamily": "Databases",
+"unitOfMeasure": "1 Hour",
+"type": "Consumption",
+"isPrimaryMeterRegion": false,
+"armSkuName": "SQLDB_GP_Compute_Gen5_8",
+"savingsPlan": [
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "1 Year"
+},
+{
+"unitPrice": 0.1217736,
+"retailPrice": 0.1217736,
+"term": "3 Years"
+}
+]
+}
+]

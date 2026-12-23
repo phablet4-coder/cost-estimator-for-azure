@@ -1,0 +1,14 @@
+[package]
+name = "azprice-core"
+description = "Azure price cache and cost engine for the Cost Estimator for Azure"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+rust_decimal = { version = "1.43", features = ["serde-str"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.43", features = ["bundled"] }

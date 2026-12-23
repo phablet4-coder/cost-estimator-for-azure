@@ -1,0 +1,49 @@
+# Technical names and technical verbs that the documents of this project use (ASD-STE100 rules 1.5 and 1.12).
+
+technical_nouns:
+  - Azure
+  - Windows
+  - PowerShell
+  - Git
+  - Node.js
+  - Rust
+  - React
+  - Tauri
+  - Tabler
+  - Bicep
+  - ARM
+  - API
+  - SKU
+  - USD
+  - AI
+  - JSON
+  - Markdown
+  - Docker
+  - Ollama
+  - LM Studio
+  - Build Tools
+  - Visual Studio
+  - application
+  - design
+  - file
+  - folder
+  - template
+  - repository
+  - installer
+  - key
+  - model
+  - server
+  - settings
+  - request
+  - source code
+  - list price
+  - Modify
+  - Azure Retail Prices API
+
+technical_verbs:
+  - save
+  - load
+  - import
+  - download
+  - deploy
+  - build

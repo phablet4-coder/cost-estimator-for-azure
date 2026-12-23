@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.*
+!.env.example
+# aider
+.aider*
+!.aider.conf.yml
+# rust / tauri
+target/
+**/target/
+apps/*/src-tauri/gen/
+# node
+node_modules/
+dist/
+# local price cache (rebuilt from the API)
+data/cache/
+*.sqlite
+*.db
+# release artifacts and keys
+*.pfx
+*.p12
+*.key
+
+# raw probe output (copied into crates/azprice-core/tests/fixtures)
+research/meters/
+__pycache__/

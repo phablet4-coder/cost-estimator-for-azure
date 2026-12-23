@@ -1,0 +1,688 @@
+{
+  "id": "sample-hub-spoke",
+  "name": "Sample: hub-and-spoke web app, two regions",
+  "description": "Generic example estimate (no real organization data). Import it from Saved Estimates > Import JSON.",
+  "sourceDocument": "",
+  "createdAt": "2026-12-03T00:00:00Z",
+  "updatedAt": "2026-12-03T00:00:00Z",
+  "resources": [
+    {
+      "id": "prod-eastus2-hub",
+      "name": "hub",
+      "kind": "vnet",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "addressSpace": "10.0.0.0/16"
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [
+        "prod-eastus2-spoke"
+      ],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-eastus2-spoke",
+      "name": "apps",
+      "kind": "vnet",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "addressSpace": "10.10.0.0/16"
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-eastus2-fw",
+      "name": "Hub firewall",
+      "kind": "firewall",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "tier": "Premium",
+        "gbProcessed": "500"
+      },
+      "vnet": "hub",
+      "subnet": "AzureFirewallSubnet",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-eastus2-bastion",
+      "name": "Bastion",
+      "kind": "bastion",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "sku": "Standard"
+      },
+      "vnet": "hub",
+      "subnet": "AzureBastionSubnet",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-eastus2-app",
+      "name": "App servers",
+      "kind": "vmss",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 3,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "sku": "Standard_D2s_v5",
+        "os": "linux",
+        "osDisk": "P10"
+      },
+      "vnet": "apps",
+      "subnet": "app",
+      "connectsTo": [
+        "prod-eastus2-sql"
+      ],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-eastus2-sql",
+      "name": "App database",
+      "kind": "sql-database",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "vcores": "2",
+        "zoneRedundant": "yes",
+        "storageGb": "64"
+      },
+      "vnet": "apps",
+      "subnet": "data",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-eastus2-pe",
+      "name": "Private endpoints",
+      "kind": "private-endpoint",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 4,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {},
+      "vnet": "apps",
+      "subnet": "endpoints",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-eastus2-vpn",
+      "name": "VPN gateway",
+      "kind": "vpn-gateway",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "sku": "VpnGw1AZ",
+        "p2sConnections": "40"
+      },
+      "vnet": "hub",
+      "subnet": "GatewaySubnet",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-eastus2-kv",
+      "name": "Key Vault",
+      "kind": "key-vault",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "tier": "Premium",
+        "operations": "200000",
+        "hsmKeys": "2"
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-eastus2-logs",
+      "name": "Log Analytics",
+      "kind": "log-analytics",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "gbPerMonth": ""
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [],
+      "status": "needs-input",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-eastus2-egress",
+      "name": "Internet egress",
+      "kind": "bandwidth",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "gb": "2000"
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [],
+      "status": "assumed",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-centralus-hub",
+      "name": "hub",
+      "kind": "vnet",
+      "environment": "Prod",
+      "region": "centralus",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "addressSpace": "10.1.0.0/16"
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [
+        "prod-centralus-spoke"
+      ],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-centralus-spoke",
+      "name": "apps",
+      "kind": "vnet",
+      "environment": "Prod",
+      "region": "centralus",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "addressSpace": "10.11.0.0/16"
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-centralus-fw",
+      "name": "Hub firewall",
+      "kind": "firewall",
+      "environment": "Prod",
+      "region": "centralus",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "tier": "Premium",
+        "gbProcessed": "500"
+      },
+      "vnet": "hub",
+      "subnet": "AzureFirewallSubnet",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-centralus-bastion",
+      "name": "Bastion",
+      "kind": "bastion",
+      "environment": "Prod",
+      "region": "centralus",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "sku": "Standard"
+      },
+      "vnet": "hub",
+      "subnet": "AzureBastionSubnet",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-centralus-app",
+      "name": "App servers",
+      "kind": "vmss",
+      "environment": "Prod",
+      "region": "centralus",
+      "quantity": 2,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "sku": "Standard_D2s_v5",
+        "os": "linux",
+        "osDisk": "P10"
+      },
+      "vnet": "apps",
+      "subnet": "app",
+      "connectsTo": [
+        "prod-centralus-sql"
+      ],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-centralus-sql",
+      "name": "App database",
+      "kind": "sql-database",
+      "environment": "Prod",
+      "region": "centralus",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "vcores": "2",
+        "zoneRedundant": "no",
+        "storageGb": "64"
+      },
+      "vnet": "apps",
+      "subnet": "data",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-centralus-pe",
+      "name": "Private endpoints",
+      "kind": "private-endpoint",
+      "environment": "Prod",
+      "region": "centralus",
+      "quantity": 4,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {},
+      "vnet": "apps",
+      "subnet": "endpoints",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "nonprod-eastus2-hub",
+      "name": "hub",
+      "kind": "vnet",
+      "environment": "Nonprod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "addressSpace": "10.0.0.0/16"
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [
+        "nonprod-eastus2-spoke"
+      ],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "nonprod-eastus2-spoke",
+      "name": "apps",
+      "kind": "vnet",
+      "environment": "Nonprod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "addressSpace": "10.10.0.0/16"
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "nonprod-eastus2-fw",
+      "name": "Hub firewall",
+      "kind": "firewall",
+      "environment": "Nonprod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "tier": "Standard",
+        "gbProcessed": "500"
+      },
+      "vnet": "hub",
+      "subnet": "AzureFirewallSubnet",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "nonprod-eastus2-bastion",
+      "name": "Bastion",
+      "kind": "bastion",
+      "environment": "Nonprod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "sku": "Standard"
+      },
+      "vnet": "hub",
+      "subnet": "AzureBastionSubnet",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "nonprod-eastus2-app",
+      "name": "App servers",
+      "kind": "vmss",
+      "environment": "Nonprod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "sku": "Standard_D2s_v5",
+        "os": "linux",
+        "osDisk": "P10"
+      },
+      "vnet": "apps",
+      "subnet": "app",
+      "connectsTo": [
+        "nonprod-eastus2-sql"
+      ],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "nonprod-eastus2-sql",
+      "name": "App database",
+      "kind": "sql-database",
+      "environment": "Nonprod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "vcores": "2",
+        "zoneRedundant": "no",
+        "storageGb": "64"
+      },
+      "vnet": "apps",
+      "subnet": "data",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "nonprod-eastus2-pe",
+      "name": "Private endpoints",
+      "kind": "private-endpoint",
+      "environment": "Nonprod",
+      "region": "eastus2",
+      "quantity": 4,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {},
+      "vnet": "apps",
+      "subnet": "endpoints",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "nonprod-eastus2-vpn",
+      "name": "VPN gateway",
+      "kind": "vpn-gateway",
+      "environment": "Nonprod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "sku": "VpnGw1AZ",
+        "p2sConnections": "40"
+      },
+      "vnet": "hub",
+      "subnet": "GatewaySubnet",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "nonprod-eastus2-kv",
+      "name": "Key Vault",
+      "kind": "key-vault",
+      "environment": "Nonprod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "tier": "Premium",
+        "operations": "200000",
+        "hsmKeys": "2"
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "nonprod-eastus2-logs",
+      "name": "Log Analytics",
+      "kind": "log-analytics",
+      "environment": "Nonprod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "gbPerMonth": "20"
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [],
+      "status": "assumed",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "nonprod-eastus2-egress",
+      "name": "Internet egress",
+      "kind": "bandwidth",
+      "environment": "Nonprod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "gb": "2000"
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [],
+      "status": "assumed",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-fd",
+      "name": "Front Door",
+      "kind": "front-door",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 1,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "tier": "Premium",
+        "gbOut": "1500",
+        "requests": "30000000"
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [
+        "prod-eastus2-app",
+        "prod-centralus-app"
+      ],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-ddos",
+      "name": "DDoS IP Protection",
+      "kind": "ddos-ip-protection",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 3,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {},
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [],
+      "status": "assumed",
+      "source": "Sample",
+      "notes": "Waiting on a decision",
+      "learnRefs": []
+    },
+    {
+      "id": "prod-dns",
+      "name": "Public DNS zones",
+      "kind": "dns-zone",
+      "environment": "Prod",
+      "region": "eastus2",
+      "quantity": 2,
+      "hours": "730",
+      "commitment": "payg",
+      "params": {
+        "queriesMillions": "50"
+      },
+      "vnet": "",
+      "subnet": "",
+      "connectsTo": [],
+      "status": "known",
+      "source": "Sample",
+      "notes": "",
+      "learnRefs": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Log Analytics: how many GB a month will Prod ingest?",
+      "resourceId": "prod-eastus2-logs",
+      "answer": ""
+    }
+  ]
+}

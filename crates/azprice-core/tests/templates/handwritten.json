@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "prefix": { "type": "string", "defaultValue": "demo" },
+    "location": { "type": "string", "defaultValue": "[resourceGroup().location]" },
+    "vmCount": { "type": "int", "defaultValue": 3 },
+    "vmSize": { "type": "string", "defaultValue": "Standard_D4s_v5" },
+    "sqlSize": { "type": "string" },
+    "deployBastion": { "type": "bool", "defaultValue": false }
+  },
+  "variables": { "fwName": "[format('{0}-fw', parameters('prefix'))]", "tags": { "environment": "Prod" } },
+  "resources": [
+    { "type": "Microsoft.Network/networkSecurityGroups", "apiVersion": "2023-09-01", "name": "nsg", "location": "[parameters('location')]" },
+    {
+      "type": "Microsoft.Compute/virtualMachines", "apiVersion": "2023-09-01",
+      "name": "[format('{0}-vm{1}', parameters('prefix'), copyIndex())]",
+      "location": "[parameters('location')]", "tags": "[variables('tags')]",
+      "copy": { "name": "vms", "count": "[parameters('vmCount')]" },
+      "properties": {
+        "hardwareProfile": { "vmSize": "[parameters('vmSize')]" },
+        "osProfile": { "computerName": "vm", "windowsConfiguration": {} },
+        "storageProfile": { "osDisk": { "createOption": "FromImage", "managedDisk": { "storageAccountType": "Premium_LRS" } } }
+      }
+    },
+    { "type": "Microsoft.Compute/disks", "apiVersion": "2023-04-02", "name": "data1", "location": "[parameters('location')]", "sku": { "name": "StandardSSD_ZRS" }, "properties": { "diskSizeGB": 200, "creationData": { "createOption": "Empty" } } },
+    { "type": "Microsoft.Network/azureFirewalls", "apiVersion": "2023-09-01", "name": "[variables('fwName')]", "location": "[parameters('location')]", "properties": { "sku": { "name": "AZFW_VNet", "tier": "Premium" } } },
+    { "condition": "[parameters('deployBastion')]", "type": "Microsoft.Network/bastionHosts", "apiVersion": "2023-09-01", "name": "bastion", "location": "[parameters('location')]", "sku": { "name": "Standard" } },
+    { "type": "Microsoft.Storage/storageAccounts", "apiVersion": "2023-01-01", "name": "stdemo", "location": "westus2", "sku": { "name": "Standard_RAGRS" }, "kind": "StorageV2", "properties": { "accessTier": "Cool" } },
+    { "type": "Microsoft.KeyVault/vaults", "apiVersion": "2023-07-01", "name": "kv", "location": "[parameters('location')]", "properties": { "tenantId": "[subscription().tenantId]", "sku": { "family": "A", "name": "premium" } } },
+    { "type": "Microsoft.Sql/servers", "apiVersion": "2023-08-01-preview", "name": "sql1", "location": "[parameters('location')]",
+      "resources": [
+        { "type": "databases", "apiVersion": "2023-08-01-preview", "name": "app", "location": "[parameters('location')]", "dependsOn": ["sql1"],
+          "sku": { "name": "GP_Gen5_2", "tier": "GeneralPurpose" }, "properties": { "maxSizeBytes": 34359738368, "zoneRedundant": true, "licenseType": "BasePrice", "requestedBackupStorageRedundancy": "Local" } },
+        { "type": "databases", "apiVersion": "2023-08-01-preview", "name": "reports", "location": "[parameters('location')]", "dependsOn": ["sql1"], "sku": { "name": "[parameters('sqlSize')]" } }
+      ] },
+    { "type": "Microsoft.OperationalInsights/workspaces", "apiVersion": "2022-10-01", "name": "logs", "location": "[parameters('location')]", "properties": { "sku": { "name": "CapacityReservation", "capacityReservationLevel": 200 }, "retentionInDays": "[if(equals(parameters('prefix'), 'demo'), 90, 30)]" } },
+    { "type": "Microsoft.Web/sites", "apiVersion": "2023-01-01", "name": "app", "location": "[parameters('location')]" }
+  ]
+}

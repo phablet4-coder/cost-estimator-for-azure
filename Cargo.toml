@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/azprice-core", "crates/azprice-bicep", "crates/azprice-ai"]
+# The Tauri app has its own lockfile and target folder: it builds natively on Windows,
+# while this workspace's tests run in Docker (Linux, no WebView).
+exclude = ["apps/azure-pricing/src-tauri"]
+
+[workspace.package]
+version = "0.1.1"
+edition = "2021"
+rust-version = "1.100"
+license = "MIT"
+publish = false

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": { "hubName": { "type": "string", "defaultValue": "vnet-hub" } },
+  "variables": { "spoke": "vnet-spoke" },
+  "resources": [
+    { "type": "Microsoft.Network/virtualNetworks", "apiVersion": "2023-09-01", "name": "[parameters('hubName')]", "location": "eastus2",
+      "properties": { "addressSpace": { "addressPrefixes": ["10.0.0.0/16"] },
+        "subnets": [ { "name": "AzureFirewallSubnet", "properties": { "addressPrefix": "10.0.1.0/26" } } ],
+        "virtualNetworkPeerings": [ { "name": "hub-to-spoke", "properties": { "remoteVirtualNetwork": { "id": "[resourceId('Microsoft.Network/virtualNetworks', variables('spoke'))]" } } } ] } },
+    { "type": "Microsoft.Network/virtualNetworks", "apiVersion": "2023-09-01", "name": "[variables('spoke')]", "location": "eastus2",
+      "properties": { "addressSpace": { "addressPrefixes": ["10.1.0.0/16"] } } },
+    { "type": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings", "apiVersion": "2023-09-01", "name": "[format('{0}/spoke-to-hub', variables('spoke'))]",
+      "properties": { "remoteVirtualNetwork": { "id": "[resourceId('Microsoft.Network/virtualNetworks', parameters('hubName'))]" } } },
+    { "type": "Microsoft.Network/azureFirewalls", "apiVersion": "2023-09-01", "name": "fw", "location": "eastus2",
+      "properties": { "sku": { "name": "AZFW_VNet", "tier": "Standard" },
+        "ipConfigurations": [ { "name": "c", "properties": { "subnet": { "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('hubName'), 'AzureFirewallSubnet')]" } } } ] } },
+    { "type": "Microsoft.Network/networkInterfaces", "apiVersion": "2023-09-01", "name": "vm1-nic", "location": "eastus2",
+      "properties": { "ipConfigurations": [ { "name": "c", "properties": { "subnet": { "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('spoke'), 'app')]" } } } ] } },
+    { "type": "Microsoft.Compute/virtualMachines", "apiVersion": "2023-09-01", "name": "vm1", "location": "eastus2",
+      "properties": { "hardwareProfile": { "vmSize": "Standard_D2s_v5" }, "osProfile": { "linuxConfiguration": {} },
+        "networkProfile": { "networkInterfaces": [ { "id": "[resourceId('Microsoft.Network/networkInterfaces', 'vm1-nic')]" } ] } } },
+    { "type": "Microsoft.Sql/servers", "apiVersion": "2023-08-01-preview", "name": "sql1", "location": "eastus2" },
+    { "type": "Microsoft.Sql/servers/databases", "apiVersion": "2023-08-01-preview", "name": "sql1/appdb", "location": "eastus2", "sku": { "name": "GP_Gen5_2" } },
+    { "type": "Microsoft.Network/privateEndpoints", "apiVersion": "2023-09-01", "name": "pe-sql", "location": "eastus2",
+      "properties": { "subnet": { "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('spoke'), 'endpoints')]" },
+        "privateLinkServiceConnections": [ { "name": "c", "properties": { "privateLinkServiceId": "[resourceId('Microsoft.Sql/servers', 'sql1')]", "groupIds": ["sqlServer"] } } ] } }
+  ]
+}

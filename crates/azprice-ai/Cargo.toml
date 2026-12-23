@@ -1,0 +1,12 @@
+[package]
+name = "azprice-ai"
+description = "AI provider settings, consent rules and request shapes for the Cost Estimator for Azure (no network, no key storage)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
