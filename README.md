@@ -13,6 +13,28 @@ This project has no connection with Microsoft. Read [NOTICE.md](./NOTICE.md).
 - Save estimates and compare two estimates.
 - Make Bicep files from an estimate.
 
+## Screenshots
+
+The estimate shows the meters, the prices and the monthly total.
+
+![Estimate page with a monthly total and the meters of a sample VM scale set](docs/screenshots/01-estimate.png)
+
+The network diagram shows the production hub and spoke design.
+
+![Network diagram with two Azure regions and global services](docs/screenshots/02-network-diagram.png)
+
+The Import Design page with the sample file loaded.
+
+![Import Design page with the text of the sample JSON file](docs/screenshots/03-import-design.png)
+
+The Compare page shows two sample estimates.
+
+![Compare page with two monthly totals and the difference](docs/screenshots/04-compare.png)
+
+The Bicep Builder shows the files that it makes.
+
+![Bicep files made from the sample estimate](docs/screenshots/05-bicep-builder.png)
+
 ## Limits
 
 - The prices are the public prices in USD.
