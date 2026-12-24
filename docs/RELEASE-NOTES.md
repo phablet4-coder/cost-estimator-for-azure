@@ -1,5 +1,17 @@
 # Release notes
 
+## 0.2.1 (2026-12-24)
+
+### Changes
+
+- The line between two peered virtual networks is straight where the two boxes are level.
+- The name of a virtual network stays on one line in Visio.
+- Each Visio page is set to print on one sheet.
+
+### Limits
+
+- The limits of 0.2.0 apply.
+
 ## 0.2.0 (2026-12-24)
 
 ### Changes

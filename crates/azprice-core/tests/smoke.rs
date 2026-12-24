@@ -1,5 +1,5 @@
 #[test]
 fn crate_loads_and_reports_version() {
-    assert_eq!(azprice_core::version(), "0.2.0");
+    assert_eq!(azprice_core::version(), "0.2.1");
     assert_eq!(azprice_core::HOURS_PER_MONTH, 730);
 }

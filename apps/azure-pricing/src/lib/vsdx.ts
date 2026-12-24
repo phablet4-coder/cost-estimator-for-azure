@@ -196,7 +196,9 @@ export function buildVsdx(scenes: Scene[], icons: Map<string, Uint8Array>): Uint
           while (used.has(name.toLowerCase())) name = `${name} ${i + 1}`;
           used.add(name.toLowerCase());
           return (
-            `<Page ID="${i}" Name="${esc(name)}" NameU="${esc(name)}"><PageSheet>${cell('PageWidth', inch(s.width))}${cell('PageHeight', inch(s.height))}</PageSheet>` +
+            `<Page ID="${i}" Name="${esc(name)}" NameU="${esc(name)}"><PageSheet>${cell('PageWidth', inch(s.width))}${cell('PageHeight', inch(s.height))}` +
+            // Print the whole drawing on one sheet.
+            `${cell('OnPage', 1)}${cell('PagesX', 1)}${cell('PagesY', 1)}${cell('PrintPageOrientation', s.width > s.height ? 2 : 1)}</PageSheet>` +
             `<Rel r:id="rId${i + 1}"/></Page>`
           );
         })

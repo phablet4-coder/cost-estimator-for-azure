@@ -203,12 +203,13 @@ export function buildScene(title: string, input: Resource[], regionLabel: (r: st
       (names.length > 1 ? names.find((n) => /hub/i.test(n)) : undefined);
     regionTop[ri] = top;
 
+    const nameLine = (vnet: string) => `${vnet === hub ? 'Hub virtual network' : 'Virtual network'} '${clip(vnet, 30)}'`;
     const title = (vnet: string, x: number, y: number, w: number) => {
       const space = resourceOf(vnet)?.params.addressSpace ?? '';
       back.push({ kind: 'icon', x, y: y + 6, w: 30, h: 30, icon: 'vnet' });
       back.push({
         kind: 'text', x: x + 36, y: y + 2, w: w - 36, h: VNET_HEAD - 4, size: 10, align: 'left',
-        text: `${vnet === hub ? 'Hub virtual network' : 'Virtual network'} '${clip(vnet, 30)}'${space ? `\n${space}` : ''}`
+        text: `${nameLine(vnet)}${space ? `\n${space}` : ''}`
       });
     };
 
@@ -230,7 +231,8 @@ export function buildScene(title: string, input: Resource[], regionLabel: (r: st
       let cx = x + PAD;
       let cy = y + VNET_HEAD + PAD;
       let rowH = 0;
-      let w = 260;
+      // Wide enough for the name on one line; Visio wraps text that does not fit its box.
+      let w = Math.max(260, Math.ceil(52 + nameLine(vn).length * 7.3));
       subnets.forEach((sn, i) => {
         if (i && i % perRow === 0) {
           cx = x + PAD;
@@ -378,8 +380,12 @@ export function buildScene(title: string, input: Resource[], regionLabel: (r: st
       const ltr = a.x < b.x;
       const sx = ltr ? a.x + a.w : a.x;
       const tx = ltr ? b.x : b.x + b.w;
-      const by = b.y + Math.min(b.h / 2, 120);
-      const ay = Math.min(Math.max(by, a.y + 20), a.y + a.h - 20);
+      // One straight line where the two boxes are level with each other, else a line with a step.
+      const low = Math.max(a.y, b.y) + 20;
+      const high = Math.min(a.y + a.h, b.y + b.h) - 20;
+      let by = b.y + Math.min(b.h / 2, 120);
+      let ay = Math.min(Math.max(by, a.y + 20), a.y + a.h - 20);
+      if (low <= high) ay = by = Math.min(Math.max(by, low), high);
       let points: [number, number][];
       if (Math.abs(a.x - b.x) < 6) {
         const down = a.y < b.y;
