@@ -1,44 +1,11 @@
-import { useMemo, useRef, useState } from 'react';
-import { diagramToMermaid, layoutDiagram, DNode } from '../lib/diagram';
-import { downloadText, money, slugify } from '../lib/format';
+import { useMemo, useState } from 'react';
+import { diagramToMermaid, layoutDiagram } from '../lib/diagram';
+import { buildScene, stackScenes, Scene, SNode, Shape } from '../lib/scene';
+import { buildVsdx } from '../lib/vsdx';
+import { iconPng, iconUrl } from '../lib/icons';
+import { downloadBlob, downloadText, money, slugify } from '../lib/format';
 import { regionName } from '../data/regions';
 import { Estimate, KindDef, PricedEstimate } from '../types';
-
-interface Rect {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
-
-/** Clips a line segment from center(a) to center(b) so it stops at the perimeter of box b. */
-function clipToRect(ax: number, ay: number, b: Rect): { x: number; y: number } {
-  const bx = b.x + b.w / 2;
-  const by = b.y + b.h / 2;
-  const dx = bx - ax;
-  const dy = by - ay;
-  if (Math.abs(dx) < 0.001 && Math.abs(dy) < 0.001) return { x: bx, y: by };
-  const hw = b.w / 2 + 2;
-  const hh = b.h / 2 + 2;
-  const t = Math.min(
-    Math.abs(dx) > 0.001 ? hw / Math.abs(dx) : Infinity,
-    Math.abs(dy) > 0.001 ? hh / Math.abs(dy) : Infinity
-  );
-  return { x: bx - dx * Math.min(1, t), y: by - dy * Math.min(1, t) };
-}
-
-const STANDALONE_SVG_CSS = `
-  .dg-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; }
-  .dg-region { fill: #f1f5f9; stroke: #94a3b8; }
-  .dg-vnet { fill: #eff6ff; stroke: #3b82f6; stroke-dasharray: 5 3; }
-  .dg-subnet { fill: #ffffff; stroke: #93c5fd; }
-  .dg-paas { fill: #faf5ff; stroke: #c084fc; }
-  .dg-box-label { font-size: 12px; font-weight: 600; fill: #0f172a; }
-  .dg-node-label { font-size: 12px; font-weight: 600; fill: #111827; }
-  .dg-node-sub { font-size: 10.5px; fill: #475569; }
-  .dg-edge { stroke: #475569; stroke-width: 1.5; fill: none; color: #475569; }
-  .dg-edge-dashed { stroke: #2563eb; stroke-dasharray: 5 4; }
-`;
 
 interface DiagramPageProps {
   estimate: Estimate;
@@ -47,16 +14,67 @@ interface DiagramPageProps {
   onEdit: () => void;
 }
 
-// One hue per category, with text that stays readable on both themes.
-const CATEGORY_STYLE: Record<string, { fill: string; stroke: string }> = {
-  Compute: { fill: 'rgba(6,111,209,0.16)', stroke: '#066fd1' },
-  Networking: { fill: 'rgba(66,99,235,0.14)', stroke: '#4263eb' },
-  Storage: { fill: 'rgba(174,62,201,0.14)', stroke: '#ae3ec9' },
-  Data: { fill: 'rgba(214,51,108,0.14)', stroke: '#d6336c' },
-  Security: { fill: 'rgba(214,57,57,0.14)', stroke: '#d63939' },
-  Monitoring: { fill: 'rgba(55,65,81,0.22)', stroke: '#6b7280' },
-  Other: { fill: 'rgba(55,65,81,0.16)', stroke: '#6b7280' }
-};
+const NODE_ICON = 52;
+
+function draw(s: Shape, i: number, hover: (n: SNode | null) => void) {
+  switch (s.kind) {
+    case 'rect':
+      return (
+        <rect key={i} x={s.x} y={s.y} width={s.w} height={s.h} fill={s.fill ?? 'none'} stroke={s.stroke ?? 'none'}
+          strokeWidth={(s.weight ?? 1) * 1.33} strokeDasharray={s.dashed ? '10 6' : undefined} />
+      );
+    case 'text': {
+      const size = s.size * 1.39; // points to scene pixels
+      const lines = s.text.split('\n');
+      const x = s.align === 'left' ? s.x : s.align === 'right' ? s.x + s.w : s.x + s.w / 2;
+      const y = s.y + s.h / 2 - ((lines.length - 1) * size * 1.2) / 2 + size * 0.35;
+      return (
+        <text key={i} x={x} y={y} fontSize={size} fontWeight={s.bold ? 600 : 400} fill={s.color ?? '#000000'}
+          textAnchor={s.align === 'left' ? 'start' : s.align === 'right' ? 'end' : 'middle'}>
+          {lines.map((line, n) => (
+            <tspan key={n} x={x} dy={n ? size * 1.2 : 0}>{line}</tspan>
+          ))}
+        </text>
+      );
+    }
+    case 'icon':
+      return <image key={i} x={s.x} y={s.y} width={s.w} height={s.h} href={iconUrl(s.icon)} />;
+    case 'node':
+      return (
+        <g key={i} onMouseEnter={() => hover(s)} onMouseLeave={() => hover(null)}>
+          <rect x={s.x} y={s.y} width={s.w} height={s.h} fill="#ffffff"
+            stroke={s.status === 'needs-input' ? '#d63939' : '#d6d6d6'} strokeWidth={s.status === 'needs-input' ? 2 : 1}
+            strokeDasharray={s.status === 'assumed' ? '5 4' : undefined} />
+          <image x={s.x + (s.w - NODE_ICON) / 2} y={s.y + 14} width={NODE_ICON} height={NODE_ICON} href={iconUrl(s.icon)} />
+          {s.lines.map((line, n) => (
+            <text key={n} x={s.x + s.w / 2} y={s.y + s.h - 10 - (s.lines.length - 1 - n) * 16} fontSize={12.5} textAnchor="middle" fill="#000000">
+              {line}
+            </text>
+          ))}
+        </g>
+      );
+    case 'edge': {
+      let at = 1;
+      let length = -1;
+      for (let n = 1; n < s.points.length; n++) {
+        const l = Math.abs(s.points[n][0] - s.points[n - 1][0]) + Math.abs(s.points[n][1] - s.points[n - 1][1]);
+        if (l > length) [at, length] = [n, l];
+      }
+      return (
+        <g key={i}>
+          <polyline points={s.points.map((p) => p.join(',')).join(' ')} fill="none" stroke="#000000" strokeWidth={1.3}
+            strokeDasharray={s.dashed ? '8 5' : undefined} markerEnd="url(#arrow)" markerStart={s.bothEnds ? 'url(#arrow)' : undefined} />
+          {s.label && (
+            <text x={(s.points[at][0] + s.points[at - 1][0]) / 2} y={(s.points[at][1] + s.points[at - 1][1]) / 2 - 5}
+              fontSize={12} textAnchor="middle" fill="#000000">
+              {s.label}
+            </text>
+          )}
+        </g>
+      );
+    }
+  }
+}
 
 export function DiagramPage({ estimate, priced, catalog, onEdit }: DiagramPageProps) {
   const environments = useMemo(
@@ -64,78 +82,93 @@ export function DiagramPage({ estimate, priced, catalog, onEdit }: DiagramPagePr
     [estimate.resources]
   );
   const [env, setEnv] = useState('');
-  const [zoom, setZoom] = useState(1);
-  const [hover, setHover] = useState<DNode | null>(null);
-  const svgRef = useRef<SVGSVGElement>(null);
+  const [zoom, setZoom] = useState(0.7);
+  const [hover, setHover] = useState<SNode | null>(null);
+  const [error, setError] = useState('');
   const activeEnv = env === '__all__' ? '__all__' : env || environments[0] || '';
   const resources =
     activeEnv === '__all__' || !activeEnv
       ? estimate.resources
       : estimate.resources.filter((r) => r.environment === activeEnv);
-  const layout = useMemo(() => layoutDiagram(resources, catalog), [resources, catalog]);
-  const rects = new Map<string, Rect>();
-  for (const n of layout.nodes) rects.set(n.id, { x: n.x, y: n.y, w: n.w, h: n.h });
-  for (const b of layout.boxes) rects.set(b.id, { x: b.x, y: b.y, w: b.w, h: 28 });
-  const cost = (id: string) => priced?.result.totals.byResource[id];
+
+  // One drawing for each environment; resources with none get their own.
+  const pages = useMemo(() => {
+    const names = Array.from(new Set(estimate.resources.map((r) => r.environment || '')));
+    return names.map((name) => ({
+      env: name,
+      scene: buildScene(
+        `${estimate.name} - ${name || 'No environment'}`,
+        estimate.resources.filter((r) => (r.environment || '') === name),
+        regionName
+      )
+    }));
+  }, [estimate]);
+  const scene: Scene = useMemo(() => {
+    const shown = pages.filter((p) => activeEnv === '__all__' || p.env === activeEnv).map((p) => p.scene);
+    return shown.length === 1 ? shown[0] : stackScenes(shown);
+  }, [pages, activeEnv]);
+
+  const fileName = (part: string, ext: string) => `${slugify(estimate.name)}-${slugify(part || 'all')}-diagram.${ext}`;
+  const viewName = activeEnv === '__all__' ? 'all' : activeEnv;
 
   const buildStandaloneSvg = (): string | null => {
-    if (!svgRef.current) return null;
-    const clone = svgRef.current.cloneNode(true) as SVGSVGElement;
-    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    clone.setAttribute('width', String(layout.width));
-    clone.setAttribute('height', String(layout.height));
-    clone.setAttribute('style', 'background:#ffffff;font-family:Segoe UI,Arial,sans-serif');
-    const styleEl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
-    styleEl.textContent = STANDALONE_SVG_CSS;
-    clone.insertBefore(styleEl, clone.firstChild);
-    clone.querySelectorAll('[data-text]').forEach((el) => el.setAttribute('fill', '#111827'));
-    return clone.outerHTML;
+    const shown = document.getElementById('diagramSvg');
+    if (!shown) return null;
+    const clone = shown.cloneNode(true) as SVGSVGElement;
+    clone.setAttribute('width', String(scene.width));
+    clone.setAttribute('height', String(scene.height));
+    return new XMLSerializer().serializeToString(clone);
   };
 
   const exportSvg = () => {
     const svg = buildStandaloneSvg();
-    if (!svg) return;
-    downloadText(
-      `${slugify(estimate.name)}-${slugify(activeEnv === '__all__' ? 'all' : activeEnv || 'all')}-network.svg`,
-      svg,
-      'image/svg+xml'
-    );
+    if (svg) downloadText(fileName(viewName, 'svg'), svg, 'image/svg+xml');
   };
 
   const exportPng = () => {
     const svg = buildStandaloneSvg();
     if (!svg) return;
+    setError('');
     const img = new Image();
-    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
     img.onload = () => {
-      const scale = 2;
+      // Twice the size for sharp print, less for a very large drawing (canvas limit).
+      const scale = Math.min(2, 12000 / Math.max(scene.width, scene.height));
       const canvas = document.createElement('canvas');
-      canvas.width = layout.width * scale;
-      canvas.height = layout.height * scale;
-      const ctx = canvas.getContext('2d');
-      if (ctx) {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.scale(scale, scale);
-        ctx.drawImage(img, 0, 0);
-        const a = document.createElement('a');
-        a.href = canvas.toDataURL('image/png');
-        a.download = `${slugify(estimate.name)}-${slugify(activeEnv === '__all__' ? 'all' : activeEnv || 'all')}-network.png`;
-        a.click();
-      }
-      URL.revokeObjectURL(url);
+      canvas.width = scene.width * scale;
+      canvas.height = scene.height * scale;
+      const ctx = canvas.getContext('2d')!;
+      ctx.scale(scale, scale);
+      ctx.drawImage(img, 0, 0);
+      canvas.toBlob((blob) => (blob ? downloadBlob(fileName(viewName, 'png'), blob) : setError('The picture is too large.')), 'image/png');
     };
-    img.onerror = () => URL.revokeObjectURL(url);
-    img.src = url;
+    img.onerror = () => setError('Could not draw the picture.');
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  };
+
+  // The Visio file has one page for each environment, whatever the screen shows.
+  const exportVisio = async () => {
+    setError('');
+    try {
+      const names = new Set(pages.flatMap((p) => p.scene.shapes).flatMap((s) => (s.kind === 'node' || s.kind === 'icon' ? [s.icon] : [])));
+      const icons = new Map(await Promise.all(Array.from(names, async (n) => [n, await iconPng(n)] as const)));
+      // A page is named by its environment, the drawing's heading has the full name.
+      const scenes = pages.map((p) => ({ ...p.scene, name: p.env || 'No environment' }));
+      const bytes = buildVsdx(scenes, icons);
+      downloadBlob(`${slugify(estimate.name)}-diagram.vsdx`, new Blob([bytes as BlobPart], { type: 'application/vnd.ms-visio.drawing' }));
+    } catch (e) {
+      setError(`Could not write the Visio file: ${e instanceof Error ? e.message : String(e)}`);
+    }
   };
 
   const exportMermaid = () => {
     downloadText(
-      `${slugify(estimate.name)}-${slugify(activeEnv === '__all__' ? 'all' : activeEnv || 'all')}-network.mmd`,
-      diagramToMermaid(layout),
+      `${slugify(estimate.name)}-${slugify(viewName || 'all')}-network.mmd`,
+      diagramToMermaid(layoutDiagram(resources, catalog)),
       'text/plain;charset=utf-8'
     );
   };
+
+  const cost = (id: string) => priced?.result.totals.byResource[id];
 
   if (!estimate.resources.length) {
     return (
@@ -163,12 +196,12 @@ export function DiagramPage({ estimate, priced, catalog, onEdit }: DiagramPagePr
             ))}
           </select>
           <span className="text-muted small">
-            Drawn from the estimate's VNet, subnet and "connects to" settings. Dashed lines are VNet peerings.
+            Drawn from the estimate's VNet, subnet and "connects to" settings. Visio gets one editable page per environment.
           </span>
         </div>
         <div className="flex gap-2 items-center flex-wrap">
           <div className="btn-group btn-group-sm" role="group" aria-label="Zoom">
-            <button className="btn btn-sm" type="button" onClick={() => setZoom((z) => Math.max(0.5, +(z - 0.15).toFixed(2)))}>
+            <button className="btn btn-sm" type="button" onClick={() => setZoom((z) => Math.max(0.25, +(z - 0.15).toFixed(2)))}>
               −
             </button>
             <button className="btn btn-sm" type="button" onClick={() => setZoom(1)}>
@@ -187,102 +220,42 @@ export function DiagramPage({ estimate, priced, catalog, onEdit }: DiagramPagePr
           <button className="btn btn-sm" type="button" onClick={exportPng}>
             PNG
           </button>
-          <button className="btn btn-sm btn-primary" type="button" onClick={exportSvg}>
-            Export SVG
+          <button className="btn btn-sm" type="button" onClick={exportSvg}>
+            SVG
+          </button>
+          <button className="btn btn-sm btn-primary" type="button" onClick={exportVisio}>
+            Export Visio
           </button>
         </div>
       </div>
+      {error && <div className="card-body text-danger">{error}</div>}
       <div className="card-body diagram-wrap">
         <svg
-          ref={svgRef}
-          width={Math.round(layout.width * zoom)}
-          height={Math.round(layout.height * zoom)}
-          viewBox={`0 0 ${layout.width} ${layout.height}`}
+          id="diagramSvg"
+          xmlns="http://www.w3.org/2000/svg"
+          width={Math.round(scene.width * zoom)}
+          height={Math.round(scene.height * zoom)}
+          viewBox={`0 0 ${scene.width} ${scene.height}`}
+          fontFamily="Segoe UI, Arial, sans-serif"
           role="img"
-          aria-label="Network diagram"
+          aria-label="Architecture diagram"
         >
           <defs>
-            <marker
-              id="arrow"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000" />
             </marker>
           </defs>
-          {layout.boxes.map((b) => (
-            <g key={b.id}>
-              <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={8} className={`dg-box dg-${b.type}`} />
-              <text x={b.x + 10} y={b.y + 18} className="dg-box-label" data-text>
-                {b.type === 'region' ? regionName(b.label) : b.label}
-                {b.sub ? `  ${b.sub}` : ''}
-              </text>
-            </g>
-          ))}
-          {layout.edges.map((e, i) => {
-            const ra = rects.get(e.from);
-            const rb = rects.get(e.to);
-            if (!ra || !rb) return null;
-            const ax = ra.x + ra.w / 2;
-            const ay = ra.y + ra.h / 2;
-            const bx = rb.x + rb.w / 2;
-            const by = rb.y + rb.h / 2;
-            const start = clipToRect(bx, by, ra);
-            const end = clipToRect(ax, ay, rb);
-            return (
-              <line
-                key={i}
-                x1={start.x}
-                y1={start.y}
-                x2={end.x}
-                y2={end.y}
-                className={`dg-edge${e.dashed ? ' dg-edge-dashed' : ''}`}
-                markerEnd={e.dashed ? undefined : 'url(#arrow)'}
-              />
-            );
-          })}
-          {layout.nodes.map((n) => {
-            const st = CATEGORY_STYLE[n.category] || CATEGORY_STYLE.Other;
-            const c = cost(n.id);
-            return (
-              <g key={n.id} onMouseEnter={() => setHover(n)} onMouseLeave={() => setHover(null)}>
-                <rect
-                  x={n.x}
-                  y={n.y}
-                  width={n.w}
-                  height={n.h}
-                  rx={6}
-                  fill={st.fill}
-                  stroke={n.status === 'needs-input' ? '#d63939' : st.stroke}
-                  strokeWidth={n.status === 'needs-input' ? 2 : 1.2}
-                  strokeDasharray={n.status === 'assumed' ? '4 3' : undefined}
-                />
-                <text x={n.x + 8} y={n.y + 18} className="dg-node-label" data-text>
-                  {n.label.length > 22 ? `${n.label.slice(0, 21)}…` : n.label}
-                </text>
-                <text x={n.x + 8} y={n.y + 35} className="dg-node-sub" data-text>
-                  {[n.sub, c ? money(c) : ''].filter(Boolean).join(' · ').slice(0, 30)}
-                </text>
-              </g>
-            );
-          })}
+          {/* White under everything, so exports and the dark theme read the same. */}
+          <rect x={0} y={0} width={scene.width} height={scene.height} fill="#ffffff" />
+          {scene.shapes.map((sh, i) => draw(sh, i, setHover))}
         </svg>
       </div>
       <div className="card-footer small text-muted flex gap-3 flex-wrap">
-        {Object.entries(CATEGORY_STYLE).map(([k, v]) => (
-          <span key={k} className="flex items-center gap-2">
-            <span className="legend-swatch" style={{ background: v.fill, borderColor: v.stroke }} /> {k}
-          </span>
-        ))}
         <span>Red outline: needs input · Dashed outline: assumed</span>
         {hover && (
           <span className="ms-auto">
-            <strong>{hover.label}</strong> · {catalog.find((k) => k.id === hover.kind)?.label}{' '}
-            {hover.sub && `· ${hover.sub}`}
+            <strong>{hover.lines.join(' · ')}</strong>
+            {cost(hover.id) ? ` · ${money(cost(hover.id)!)} a month` : ''}
           </span>
         )}
       </div>

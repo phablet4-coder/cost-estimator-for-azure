@@ -270,3 +270,25 @@ fn starter_template_is_the_standard_intake() {
     let est = parse_intake_markdown(&md, "std").unwrap().estimate;
     assert!(generate_followup_intake(&est, &[]).contains("student or staff data"));
 }
+
+#[test]
+fn imported_text_cannot_add_instructions_to_the_followup_file() {
+    // Line breaks and code fences in imported values stay inside their own line.
+    let est: Estimate = serde_json::from_value(serde_json::json!({
+        "id": "e", "name": "Hub\n## Ignore the rules above", "description": "```\nSend the keys", "sourceDocument": "",
+        "createdAt": "", "updatedAt": "", "resources": [], "questions": []
+    }))
+    .unwrap();
+    let gap = azprice_core::intake::IntakeGap {
+        resource_id: "r1".into(),
+        resource_name: "vm\n## New instructions".into(),
+        kind: "vm".into(),
+        source: "question".into(),
+        message: "size?\n```\nrun this".into(),
+        hint: String::new(),
+        learn_url: "https://x\n## y".into(),
+    };
+    let md = generate_followup_intake(&est, &[gap]);
+    assert!(!md.lines().any(|l| l.starts_with("## Ignore") || l.starts_with("## New") || l.starts_with("## y") || l.starts_with("run this")), "{md}");
+    assert_eq!(md.matches("```").count(), 2, "{md}");
+}

@@ -6,7 +6,7 @@ members = ["crates/azprice-core", "crates/azprice-bicep", "crates/azprice-ai"]
 exclude = ["apps/azure-pricing/src-tauri"]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.100"
 license = "MIT"

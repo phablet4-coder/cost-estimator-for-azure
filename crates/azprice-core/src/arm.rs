@@ -257,6 +257,13 @@ pub fn import_template(name: &str, json: &str, params_json: Option<&str>, region
         let uses_qty = kinds.iter().find(|k| k.id == f.kind).is_some_and(|k| k.uses_quantity);
         let copies = if uses_qty || f.quantity <= 1 { 1 } else { f.quantity };
         for c in 0..copies {
+            if resources.len() >= MAX_RESOURCES as usize {
+                let note = format!("The template has more than {MAX_RESOURCES} resources; the rest were not counted.");
+                if !warnings.contains(&note) {
+                    warnings.push(note);
+                }
+                break;
+            }
             let rid = if copies == 1 { id.clone() } else { format!("{id}-{c}") };
             let mut unresolved = f.unresolved.clone();
             let region = match &f.region {
@@ -345,6 +352,20 @@ pub fn import_template(name: &str, json: &str, params_json: Option<&str>, region
     Ok(TemplateImport { estimate, warnings })
 }
 
+/// Azure allows 800 copies in one loop. A larger number in a file is a mistake or hostile.
+const MAX_COPIES: u32 = 800;
+const MAX_RESOURCES: u32 = 5000;
+
+/// A copy count or capacity read from the template, within the limit.
+fn capped(v: &Value, what: &str, warnings: &mut Vec<String>) -> u32 {
+    let n = v.as_u64().or_else(|| v.as_str().and_then(|s| s.parse().ok())).unwrap_or(1);
+    if n > u64::from(MAX_COPIES) {
+        warnings.push(format!("{what}: the count {n} is more than {MAX_COPIES}; {MAX_COPIES} were counted. Check the quantity."));
+        return MAX_COPIES;
+    }
+    n as u32
+}
+
 /// The template's resources: an array, or (language version 2.0) an object keyed by symbolic name.
 fn resources_of(tpl: &Value) -> Vec<(String, &Value)> {
     match tpl.get("resources") {
@@ -389,7 +410,7 @@ fn walk_resource(res: &Value, sym: &str, parent_type: &str, sc: &Scope, mult: u3
     let mut count = 1u32;
     if let Some(copy) = res.get("copy") {
         match copy.get("count").map(|c| sc.eval(c)) {
-            Some(Ok(v)) => count = v.as_u64().or_else(|| v.as_str().and_then(|s| s.parse().ok())).unwrap_or(1) as u32,
+            Some(Ok(v)) => count = capped(&v, &ty, &mut w.warnings),
             _ => {
                 w.warnings.push(format!("{ty}: the copy count could not be read, so one was counted. Check the quantity."));
                 assumed = true;
@@ -399,7 +420,7 @@ fn walk_resource(res: &Value, sym: &str, parent_type: &str, sc: &Scope, mult: u3
             return;
         }
     }
-    let mult = mult.saturating_mul(count);
+    let mult = mult.saturating_mul(count).min(MAX_RESOURCES);
 
     if t == "microsoft.resources/deployments" {
         let props = res.get("properties");
@@ -449,7 +470,7 @@ fn walk_resource(res: &Value, sym: &str, parent_type: &str, sc: &Scope, mult: u3
         }
     }
     let mut extra: Vec<Found> = Vec::new();
-    map(&t, res, sc, &mut f, &mut extra);
+    map(&t, res, sc, &mut f, &mut extra, &mut w.warnings);
     if f.kind == "skip" {
         *w.skipped.entry(short_type(&ty)).or_default() += 1;
         return;
@@ -648,7 +669,7 @@ fn os_disk(profile: &Value, sc: &Scope, os: &str, f: &mut Found) {
     }
 }
 
-fn map(t: &str, res: &Value, sc: &Scope, f: &mut Found, extra: &mut Vec<Found>) {
+fn map(t: &str, res: &Value, sc: &Scope, f: &mut Found, extra: &mut Vec<Found>, warnings: &mut Vec<String>) {
     let props = res.get("properties").cloned().unwrap_or(Value::Null);
     match t {
         "microsoft.compute/virtualmachines" => {
@@ -677,7 +698,7 @@ fn map(t: &str, res: &Value, sc: &Scope, f: &mut Found, extra: &mut Vec<Found>) 
                 f.set("sku", size);
             }
             match get(res, &["sku", "capacity"], sc) {
-                Some(Ok(v)) => f.quantity = f.quantity.saturating_mul(v.as_u64().or_else(|| v.as_str().and_then(|s| s.parse().ok())).unwrap_or(1) as u32),
+                Some(Ok(v)) => f.quantity = f.quantity.saturating_mul(capped(&v, "sku.capacity", warnings)).min(MAX_RESOURCES),
                 Some(Err(e)) => f.unresolved.push(("the instance count (quantity)".into(), e)),
                 None => f.asks.push("set the quantity to the instance count (the template sets none; autoscale decides it).".into()),
             }

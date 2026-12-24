@@ -5,9 +5,12 @@
 //! not try to tell which strings are paths, because that is easy to fool. Instead:
 //!
 //! - every plain string that climbs above the folder is refused, wherever it is used;
+//! - a module from a private registry or a template spec (`br:`, `br/`, `ts:`, `ts/`) is
+//!   refused, because the compiler reads it with the user's Azure sign-in. Public ones pass;
 //! - every `load*` path must be a plain string, so it cannot be built from parts;
 //! - the compiler reads a module of almost any extension as Bicep, so each file that could
-//!   escape is checked, whatever its name (`.json` is a compiled template, not Bicep).
+//!   escape is checked, whatever its name. Only a `.json` file that really is JSON is skipped:
+//!   Windows short names (`EVIL~1.JSO`) can point a module at a `.json` file.
 
 /// Compile-time functions that read a file.
 const LOADERS: &[&str] = &["loadTextContent", "loadFileAsBase64", "loadJsonContent", "loadYamlContent", "loadDirectoryFileInfo"];
@@ -20,20 +23,57 @@ enum Token {
     Symbol(char),
 }
 
-/// Checks one file of an imported folder. Bicep files are always checked. Another file is
-/// checked when it holds something that could leave the folder if a module pointed at it.
+/// Registry references that need no sign-in.
+const PUBLIC_MODULES: &[&str] = &["br/public:", "br:mcr.microsoft.com/"];
+
+/// Checks one file of an imported folder.
 pub fn check_file(path: &str, content: &str) -> Result<(), String> {
     let lower = path.to_ascii_lowercase();
-    if lower.ends_with(".json") {
+    if lower.ends_with(".json") && serde_json::from_str::<serde_json::Value>(content.trim_start_matches('\u{feff}')).is_ok() {
         return Ok(());
     }
-    let is_bicep = lower.ends_with(".bicep") || lower.ends_with(".bicepparam");
-    // A path out of the folder needs "..", written out or as \u escapes, or a built load path.
-    let risky = ["../", "..\\", "..'", "\\u"].iter().chain(LOADERS).any(|t| content.contains(t));
-    if is_bicep || risky {
-        check_source(path, content, is_bicep)?;
+    let strict = [".bicep", ".bicepparam", ".json"].iter().any(|e| lower.ends_with(e));
+    check_source(path, content, strict)?;
+    check_modules(path, content)
+}
+
+/// Refuses a private module reference anywhere after a quote, also in a comment. This reads the
+/// text and not the tokens: the compiler fetches modules from a file with errors too, and it
+/// does not recover from an error the way `lex` does.
+fn check_modules(path: &str, content: &str) -> Result<(), String> {
+    for after in decode_unicode(content).split('\'').skip(1) {
+        let text = after.trim_start_matches(['\r', '\n']);
+        if is_private_module(text) {
+            let name: String = text.chars().take_while(|c| !c.is_whitespace()).take(80).collect();
+            return Err(format!("{path}: '{name}' is a module from a private registry or template spec. Only public modules are compiled."));
+        }
     }
     Ok(())
+}
+
+/// Replaces each `\u{...}` escape with its character.
+fn decode_unicode(content: &str) -> String {
+    let mut parts = content.split("\\u{");
+    let mut out = parts.next().unwrap_or_default().to_string();
+    for part in parts {
+        match part.split_once('}').and_then(|(hex, rest)| Some((char::from_u32(u32::from_str_radix(hex, 16).ok()?)?, rest))) {
+            Some((c, rest)) => {
+                out.push(c);
+                out.push_str(rest);
+            }
+            None => {
+                out.push_str("\\u{");
+                out.push_str(part);
+            }
+        }
+    }
+    out
+}
+
+/// True for a reference the compiler would fetch with the user's Azure sign-in (or cache).
+fn is_private_module(text: &str) -> bool {
+    let lower = text.to_ascii_lowercase();
+    ["br:", "br/", "ts:", "ts/"].iter().any(|p| lower.starts_with(p)) && !PUBLIC_MODULES.iter().any(|p| text.starts_with(p))
 }
 
 /// `strict` refuses text that does not lex. For other files that is normal (a shell script),
@@ -206,7 +246,12 @@ fn single_line(c: &[char], pos: &mut usize, out: &mut Vec<Token>) -> Result<(), 
             '$' if c.get(*pos + 1) == Some(&'{') => {
                 plain = false;
                 *pos += 2;
+                let start = *pos;
                 lex(c, pos, &mut code, true)?;
+                // The compiler ends a '...' string at a line break, also inside `${}`.
+                if c[start..*pos].iter().any(|&x| matches!(x, '\n' | '\r')) {
+                    return Err(());
+                }
             }
             other => {
                 text.push(other);
@@ -312,6 +357,44 @@ mod tests {
         ] {
             assert_eq!(check_file("sub/main.bicep", good), Ok(()), "{good}");
         }
+    }
+
+    #[test]
+    fn private_registry_modules_are_refused() {
+        for bad in [
+            "using 'br:contoso.azurecr.io/bicep/x:v1'",
+            "module m 'br/corp:x:1.0' = {}",
+            "module m 'ts:0000/rg/spec:1' = {}",
+            "module m 'ts/corp:spec:1' = {}",
+            "module m '''\nbr:contoso.azurecr.io/x:1''' = {}",
+            "module m '\\u{62}r:contoso.azurecr.io/x:1' = {}",
+        ] {
+            assert!(check_file("main.bicep", bad).is_err(), "{bad}");
+            assert!(check_file("x.txt", bad).is_err(), "x.txt: {bad}");
+        }
+        for good in ["module m 'br/public:avm/res/x:0.1.0' = {}", "module m 'br:mcr.microsoft.com/bicep/avm/res/x:0.1.0' = {}"] {
+            assert_eq!(check_file("main.bicep", good), Ok(()), "{good}");
+        }
+    }
+
+    #[test]
+    fn a_lexer_error_does_not_hide_a_private_module() {
+        let module = "module m 'br:contoso.azurecr.io/x/y:v1' = {\n  name: 'm'\n}\n";
+        for name in ["x.txt", "x.sh", "x.yaml", "main.bicep"] {
+            assert!(check_file(name, &format!("{module}'\n")).is_err(), "{name}");
+        }
+        let hidden = format!("var a = '${{1\n  }} ' /*\n{module}//*/\n");
+        for name in ["main.bicep", "x.txt"] {
+            assert!(check_file(name, &hidden).is_err(), "{name}");
+        }
+        assert!(check_file("main.bicep", "var a = '${1\n}'").is_err());
+    }
+
+    #[test]
+    fn a_json_file_that_is_not_json_is_checked() {
+        assert!(check_file("evil.json", "output o string = loadTextContent('../secret')").is_err());
+        assert!(check_file("evil.json", "var a = 'open").is_err());
+        assert_eq!(check_file("x.json", "\u{feff}{\"a\": \"../../x\"}"), Ok(()));
     }
 
     #[test]

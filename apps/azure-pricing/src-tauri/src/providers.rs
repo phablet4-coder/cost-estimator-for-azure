@@ -5,7 +5,7 @@
 //! and every error passes through `scrub` so a key never reaches the UI or a log.
 //! Request and reply shapes, and the consent rules, are in the `azprice-ai` crate.
 
-use azprice_ai::{chat_request, gate, key_account, models_request, parse_chat, parse_models, scrub, AiConfig, Gate, HttpRequest, Provider};
+use azprice_ai::{chat_request, gate, is_local_url, key_account, models_request, parse_chat, parse_models, scrub, AiConfig, Gate, HttpRequest, Provider};
 use reqwest::blocking::Client;
 use serde_json::Value;
 use std::time::Duration;
@@ -45,6 +45,21 @@ pub fn clear_key(p: Provider, base_url: &str) -> Result<(), String> {
 }
 
 fn send(http: &Client, p: Provider, req: &HttpRequest, key: &str, timeout: Duration) -> Result<Value, String> {
+    // A server on this computer is called directly. A system proxy (HTTP_PROXY) would otherwise
+    // receive the design, although the app treats the call as local and asks for no consent.
+    let direct;
+    let http = if is_local_url(&req.url) {
+        direct = Client::builder()
+            .user_agent(concat!("cost-estimator-for-azure/", env!("CARGO_PKG_VERSION")))
+            .connect_timeout(Duration::from_secs(15))
+            .redirect(reqwest::redirect::Policy::none())
+            .no_proxy()
+            .build()
+            .map_err(|e| scrub(&format!("{}: {e}", p.label()), key))?;
+        &direct
+    } else {
+        http
+    };
     let mut b = match req.method {
         "GET" => http.get(&req.url),
         _ => http.post(&req.url),

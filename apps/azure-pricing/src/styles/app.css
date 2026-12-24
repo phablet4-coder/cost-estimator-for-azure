@@ -629,62 +629,10 @@ textarea.code-editor {
   margin-top: 0;
 }
 
-/* Network diagram: colours come from the theme so it reads in light and dark. */
+/* Architecture diagram: drawn on white in both themes, like its exports. */
 .diagram-wrap {
   overflow: auto;
   max-height: calc(100vh - 260px);
-  color: var(--tblr-secondary);
-}
-.dg-box {
-  fill: transparent;
-  stroke: var(--tblr-border-color);
-  stroke-width: 1;
-}
-.dg-region {
-  fill: rgba(var(--tblr-primary-rgb), 0.03);
-  stroke: rgba(var(--tblr-primary-rgb), 0.45);
-  stroke-width: 1.5;
-}
-.dg-vnet {
-  fill: rgba(var(--tblr-primary-rgb), 0.05);
-  stroke: rgba(var(--tblr-primary-rgb), 0.6);
-}
-.dg-subnet {
-  fill: var(--tblr-bg-surface);
-  stroke-dasharray: 5 4;
-}
-.dg-paas {
-  fill: var(--tblr-bg-surface-secondary);
-}
-.dg-box-label {
-  font-size: 12px;
-  font-weight: 700;
-  fill: var(--tblr-body-color);
-}
-.dg-node-label {
-  font-size: 12px;
-  font-weight: 600;
-  fill: var(--tblr-body-color);
-}
-.dg-node-sub {
-  font-size: 11px;
-  fill: var(--tblr-secondary);
-}
-.dg-edge {
-  stroke: currentColor;
-  stroke-width: 1.3;
-  opacity: 0.7;
-}
-.dg-edge-dashed {
-  stroke-dasharray: 6 5;
-  stroke: rgba(var(--tblr-primary-rgb), 0.9);
-}
-.legend-swatch {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  border: 1.5px solid;
-  display: inline-block;
 }
 .col-3 {
   grid-column: span 3;
