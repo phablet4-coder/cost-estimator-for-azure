@@ -9,7 +9,8 @@ This project has no connection with Microsoft. Read [NOTICE.md](./NOTICE.md).
 - Import a design from text, Markdown, JSON, an ARM template or a Bicep file.
 - Get the prices from the Azure Retail Prices API.
 - See each meter and its price for each resource.
-- See a network diagram of the design.
+- See a network diagram of the design with Azure icons.
+- Export the diagram as a Visio, PNG or SVG file.
 - Save estimates and compare two estimates.
 - Make Bicep files from an estimate.
 
@@ -45,6 +46,8 @@ The Bicep Builder shows the files that it makes.
 ## Start
 
 Read [docs/GETTING-STARTED.md](./docs/GETTING-STARTED.md).
+
+For the changes in each version, read [docs/RELEASE-NOTES.md](./docs/RELEASE-NOTES.md).
 
 ## AI models
 

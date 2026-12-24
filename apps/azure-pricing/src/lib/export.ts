@@ -3,7 +3,8 @@ import { money, unitMoney, num } from './format';
 import { regionName } from '../data/regions';
 
 function csvCell(v: string | number | null | undefined): string {
-  const s = v === null || v === undefined ? '' : String(v);
+  // One line per cell. Excel with a ";" list separator splits at ; or tab, so guard there too.
+  const s = (v === null || v === undefined ? '' : String(v)).replace(/[\r\n]+/g, ' ').replace(/([;\t])(?=[\s"]*[=+\-@])/g, "$1'");
   // Guard against spreadsheet formula injection while preserving plain negative numbers (e.g. -42.50).
   const isPlainNumber = /^-?\d+(?:\.\d+)?$/.test(s.trim());
   const safe = !isPlainNumber && /^\s*[=+\-@]|^[\t\r]/.test(s) ? `'${s}` : s;
@@ -11,9 +12,10 @@ function csvCell(v: string | number | null | undefined): string {
 }
 
 function mdCell(v: string | number | null | undefined): string {
+  // Imported text must show as text: no links, images, HTML or extra table cells.
   return String(v ?? '')
-    .replace(/\|/g, '\\|')
-    .replace(/\r?\n/g, ' ');
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/[\\`*_\[\]<>|#]/g, '\\$&');
 }
 
 export function estimateCsv(result: EstimateResult): string {
@@ -68,8 +70,8 @@ export function estimateCsv(result: EstimateResult): string {
 }
 
 export function estimateMarkdown(est: Estimate, result: EstimateResult | null): string {
-  const out: string[] = [`# ${est.name}`, ''];
-  if (est.description) out.push(est.description, '');
+  const out: string[] = [`# ${mdCell(est.name)}`, ''];
+  if (est.description) out.push(mdCell(est.description), '');
   out.push(
     `Prices: Azure Retail Prices API, list prices in USD, 730 hours a month. Generated ${new Date().toLocaleString()}.`,
     ''
@@ -84,7 +86,7 @@ export function estimateMarkdown(est: Estimate, result: EstimateResult | null): 
     const envs = Array.from(new Set(result.lines.map((l) => l.environment || '(none)')));
     for (const env of envs) {
       out.push(
-        `## ${env}`,
+        `## ${mdCell(env)}`,
         '',
         '| Resource | Line | Region | Unit price | Usage | Qty | Monthly |',
         '| --- | --- | --- | ---: | ---: | ---: | ---: |'
@@ -101,7 +103,7 @@ export function estimateMarkdown(est: Estimate, result: EstimateResult | null): 
   const open = est.questions.filter((q) => !q.answer);
   if (open.length) {
     out.push('## Open questions', '');
-    for (const q of open) out.push(`- ${q.text}`);
+    for (const q of open) out.push(`- ${mdCell(q.text)}`);
     out.push('');
   }
   const refs = est.resources.flatMap((r) => r.learnRefs);
@@ -109,7 +111,7 @@ export function estimateMarkdown(est: Estimate, result: EstimateResult | null): 
     out.push('## Microsoft Learn references', '');
     const seen = new Set<string>();
     for (const r of refs) {
-      if (!/^https:\/\//i.test(r.url) || seen.has(r.url)) continue;
+      if (!/^https:\/\//i.test(r.url) || /[\s<>()]/.test(r.url) || seen.has(r.url)) continue;
       seen.add(r.url);
       out.push(`- [${mdCell(r.title)}](${r.url})`);
     }

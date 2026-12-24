@@ -66,7 +66,7 @@ export function HelpPage({ info, onClearCache }: HelpPageProps) {
               <h3>4. Save and share</h3>
               <p>
                 Save to the library, then export CSV (for Excel), Markdown, JSON (to move an estimate to another PC) or
-                print to PDF. The network diagram exports as SVG.
+                print to PDF. The network diagram exports as Visio, PNG or SVG.
               </p>
             </div>
           </div>

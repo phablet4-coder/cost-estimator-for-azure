@@ -11,6 +11,25 @@ pub type Unresolved = String;
 pub type Eval = Result<Value, Unresolved>;
 
 const MAX_DEPTH: u32 = 32;
+const MAX_TEXT: usize = 64 * 1024;
+const MAX_WORK: usize = 16 * 1024 * 1024;
+
+fn size(v: &Value) -> usize {
+    match v {
+        Value::String(s) => 16 + s.len(),
+        Value::Array(a) => 16 + a.iter().map(size).sum::<usize>(),
+        Value::Object(o) => 16 + o.iter().map(|(k, v)| k.len() + size(v)).sum::<usize>(),
+        _ => 16,
+    }
+}
+
+fn replaced(s: &str, from: &str, to: &str) -> Result<String, Unresolved> {
+    let grown = s.matches(from).count().saturating_mul(to.len().saturating_sub(from.len()));
+    if s.len().saturating_add(grown) > MAX_TEXT {
+        return Err("a text value is too long".into());
+    }
+    Ok(s.replace(from, to))
+}
 
 #[derive(Clone)]
 pub enum ParamValue {
@@ -28,6 +47,8 @@ pub struct Scope {
     pub vars: BTreeMap<String, Value>,
     /// `resourceGroup().location` and `deployment().location`, when the user gave a region.
     pub rg_location: Option<String>,
+    /// Bytes of values built so far (a budget against expansion bombs).
+    work: std::cell::Cell<usize>,
 }
 
 impl Scope {
@@ -50,7 +71,7 @@ impl Scope {
             }
         }
         let vars = tpl.get("variables").and_then(Value::as_object).map(|m| m.iter().map(|(k, v)| (k.to_lowercase(), v.clone())).collect()).unwrap_or_default();
-        Scope { params, vars, rg_location }
+        Scope { params, vars, rg_location, work: Default::default() }
     }
 
     fn param(&self, name: &str, depth: u32) -> Eval {
@@ -99,6 +120,15 @@ impl Scope {
     }
 
     fn node(&self, n: &Node, depth: u32) -> Eval {
+        if self.work.get() > MAX_WORK {
+            return Err("the template's expressions are too expensive to read".into());
+        }
+        let v = self.node_inner(n, depth)?;
+        self.work.set(self.work.get().saturating_add(size(&v)));
+        Ok(v)
+    }
+
+    fn node_inner(&self, n: &Node, depth: u32) -> Eval {
         if depth > MAX_DEPTH {
             return Err("expression nests too deeply".into());
         }
@@ -194,13 +224,13 @@ impl Scope {
                 let fmt = vs.first().and_then(Value::as_str).ok_or("format() needs a format string")?;
                 let mut out = fmt.to_string();
                 for (i, v) in vs.iter().enumerate().skip(1) {
-                    out = out.replace(&format!("{{{}}}", i - 1), &text(v)?);
+                    out = replaced(&out, &format!("{{{}}}", i - 1), &text(v)?)?;
                 }
                 Ok(Value::String(out))
             }
             "tolower" => Ok(Value::String(text(&arg(0)?)?.to_lowercase())),
             "toupper" => Ok(Value::String(text(&arg(0)?)?.to_uppercase())),
-            "replace" => Ok(Value::String(text(&arg(0)?)?.replace(&text(&arg(1)?)?, &text(&arg(2)?)?))),
+            "replace" => replaced(&text(&arg(0)?)?, &text(&arg(1)?)?, &text(&arg(2)?)?).map(Value::String),
             "string" => Ok(Value::String(text(&arg(0)?)?)),
             "int" => match arg(0)? {
                 Value::Number(n) => Ok(Value::Number(n)),
@@ -392,7 +422,14 @@ impl<'a> Parser<'a> {
 
     fn expr_inner(&mut self) -> Result<Node, String> {
         let mut n = self.primary()?;
+        let mut links = 0;
         loop {
+            if matches!(self.peek(), Some(b'.' | b'[')) {
+                links += 1;
+                if links > MAX_PARSE_DEPTH {
+                    return Err("too many property or index accesses".into());
+                }
+            }
             match self.peek() {
                 Some(b'.') => {
                     self.i += 1;

@@ -30,6 +30,12 @@ The documents of this project use the ASD-STE100 writing style. This is not a ce
 
 The test files in `crates/azprice-core/tests/fixtures` contain data from the Azure Retail Prices API. This data belongs to Microsoft. The MIT License does not apply to it. The prices can be out of date.
 
+## Azure architecture icons
+
+The files in `apps/azure-pricing/src/assets/azure-icons` are icons of Microsoft, from the Azure architecture icons (V25): https://learn.microsoft.com/azure/architecture/icons/
+
+The MIT License does not apply to these files. Microsoft permits their use in architecture diagrams, training materials and documentation, and reserves all other rights. Do not crop, flip, rotate or distort an icon.
+
 ## Third-party software
 
 | Component | License |

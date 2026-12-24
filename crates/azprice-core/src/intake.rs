@@ -632,6 +632,12 @@ pub fn parse_intake_markdown(text: &str, id_seed: &str) -> Result<IntakeImportRe
     Ok(IntakeImportResult { estimate, gaps, warnings })
 }
 
+/// Imported text as one line without code marks, so it cannot add instructions of its own to a
+/// file that an AI reads.
+fn one_line(s: &str) -> String {
+    s.split(|c: char| c.is_whitespace() || c.is_control()).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ").replace('`', "'")
+}
+
 /// Generates a follow-up `.md` file that locks in already-accepted resources and asks the user's
 /// external AI to resolve only the remaining pricing, question, and Bicep/network gaps.
 pub fn generate_followup_intake(est: &Estimate, extra_gaps: &[IntakeGap]) -> String {
@@ -643,7 +649,7 @@ pub fn generate_followup_intake(est: &Estimate, extra_gaps: &[IntakeGap]) -> Str
     }
 
     let mut out = String::new();
-    out.push_str(&format!("# Follow-Up Azure Intake: {}\n\n", est.name));
+    out.push_str(&format!("# Follow-Up Azure Intake: {}\n\n", one_line(&est.name)));
     out.push_str(PRIVACY_RULES);
     out.push_str("## Instructions for Your AI Assistant\n\n");
     out.push_str(&format!(
@@ -661,16 +667,17 @@ pub fn generate_followup_intake(est: &Estimate, extra_gaps: &[IntakeGap]) -> Str
     } else {
         for (i, g) in all_gaps.iter().enumerate() {
             let target = if g.resource_id.is_empty() {
-                g.resource_name.clone()
+                one_line(&g.resource_name)
             } else {
-                format!("{} (`{}`{})", g.resource_name, g.resource_id, if g.kind.is_empty() { String::new() } else { format!(", kind `{}`", g.kind) })
+                let kind = if g.kind.is_empty() { String::new() } else { format!(", kind `{}`", one_line(&g.kind)) };
+                format!("{} (`{}`{kind})", one_line(&g.resource_name), one_line(&g.resource_id))
             };
-            out.push_str(&format!("{}. **{}** [{}]: {}\n", i + 1, target, g.source, g.message));
+            out.push_str(&format!("{}. **{}** [{}]: {}\n", i + 1, target, g.source, one_line(&g.message)));
             if !g.hint.is_empty() {
                 out.push_str(&format!("   - Valid schema: {}\n", g.hint));
             }
             if !g.learn_url.is_empty() {
-                out.push_str(&format!("   - Reference: {}\n", g.learn_url));
+                out.push_str(&format!("   - Reference: {}\n", one_line(&g.learn_url)));
             }
         }
         out.push('\n');
@@ -700,7 +707,8 @@ pub fn generate_followup_intake(est: &Estimate, extra_gaps: &[IntakeGap]) -> Str
 
     out.push_str("## Current Configuration (Preserve Accepted Resources)\n\n");
     out.push_str("```json\n");
-    out.push_str(&serde_json::to_string_pretty(&manifest).unwrap_or_else(|_| "{}".into()));
+    // Backticks occur only inside JSON strings, so this keeps the same data and cannot end the block.
+    out.push_str(&serde_json::to_string_pretty(&manifest).unwrap_or_else(|_| "{}".into()).replace("```", "\\u0060\\u0060\\u0060"));
     out.push_str("\n```\n");
     out
 }

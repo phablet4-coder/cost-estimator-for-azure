@@ -181,3 +181,32 @@ fn defender_plans_from_pricings() {
     assert!(!e.resources.iter().any(|r| r.name == "Dns"), "Free is left out");
     assert_eq!(plan("CloudPosture").kind, "note");
 }
+
+#[test]
+fn a_hostile_template_is_limited_and_does_not_crash() {
+    // A huge copy count is capped.
+    let storage = r#"{"type":"Microsoft.Storage/storageAccounts","name":"st","location":"eastus2","sku":{"name":"Standard_LRS"},"copy":{"name":"c","count":COUNT}}"#;
+    let tpl = |r: &str| format!(r#"{{"$schema":"https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#","resources":[{r}]}}"#);
+    let out = import_template("x", &tpl(&storage.replace("COUNT", "4294967295")), None, "", "est").unwrap();
+    assert!(out.estimate.resources.len() <= 800, "{}", out.estimate.resources.len());
+    assert!(out.warnings.iter().any(|w| w.contains("more than 800")), "{:?}", out.warnings);
+    let many = vec![storage.replace("COUNT", "800"); 10].join(",");
+    let out = import_template("x", &tpl(&many), None, "", "est").unwrap();
+    assert!(out.estimate.resources.len() <= 5000);
+
+    // A very long chain of property accesses is an unread value, not a stack overflow.
+    let chain = format!("[parameters('a'){}]", ".b".repeat(200_000));
+    let vault = format!(r#"{{"type":"Microsoft.KeyVault/vaults","name":"kv","location":"{chain}"}}"#);
+    assert!(import_template("x", &tpl(&vault), None, "", "est").is_ok());
+
+    // Text that doubles at each step stops at the limit.
+    let mut vars = vec![r#""v0":"aaaaaaaaaaaaaaaa""#.to_string()];
+    for i in 1..30 {
+        vars.push(format!(r#""v{i}":"[concat(variables('v{p}'), variables('v{p}'))]""#, p = i - 1));
+    }
+    let bomb = format!(
+        r#"{{"$schema":"https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#","variables":{{{}}},"resources":[{{"type":"Microsoft.KeyVault/vaults","name":"kv","location":"[variables('v29')]"}}]}}"#,
+        vars.join(",")
+    );
+    assert!(import_template("x", &bomb, None, "", "est").is_ok());
+}
