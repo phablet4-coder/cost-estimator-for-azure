@@ -47,6 +47,8 @@ The Bicep Builder shows the files that it makes.
 
 Read [docs/GETTING-STARTED.md](./docs/GETTING-STARTED.md).
 
+For the changes in each version, read [docs/RELEASE-NOTES.md](./docs/RELEASE-NOTES.md).
+
 ## AI models
 
 An AI model is optional. It reads a design in free text. It does not calculate prices.

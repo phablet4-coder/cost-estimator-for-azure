@@ -55,6 +55,7 @@ The first start can continue for some minutes. Then the application window opens
 4. Select **Estimate** to see the monthly cost.
 5. Open a row to see its meters and prices.
 6. Select **Network Diagram** to see the design.
+7. To get an editable file of the diagram, select **Export Visio**. Visio is necessary only to edit the file.
 
 ## 5. Use your own design
 
